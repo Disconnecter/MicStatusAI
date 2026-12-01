@@ -9,13 +9,19 @@
 
 [![Pull Request Build](https://github.com/Disconnecter/MicStatusAI/actions/workflows/pr-build.yml/badge.svg)](https://github.com/Disconnecter/MicStatusAI/actions/workflows/pr-build.yml)
 
-Native macOS 15+ menu-bar utility showing default microphone mute state and input volume.
+Native macOS 15+ menu-bar utility for monitoring and controlling default microphone mute state and input volume.
 
-- **Green mic:** CoreAudio input mute is disabled
-- **Red muted mic:** CoreAudio input mute is enabled and verified
-- **Gray off mic:** monitoring is stopped
-- **Global hotkey:** Control-Option-M by default; configurable in Settings
+## Features
+
+- **Live menu-bar status:** green when active, red when muted, gray when monitoring is stopped
+- **Mute / unmute hotkey:** Control-Option-M by default; configurable in Settings
+- **Walkie-talkie mode:** hold Control-Option-W to unmute, then release to mute again; shortcut is configurable and mode appears in menu bar
+- **Input controls:** monitor mute state, adjust input volume, and control monitoring from status panel
+- **Status overlay:** configurable duration, placement, transparency, and live preview
 - **Device switching:** current mute state follows newly selected default microphone
+- **Privacy controls:** anonymous Aptabase analytics can be disabled in Settings
+
+Walkie-talkie mode keeps microphone muted until shortcut is held. Disabling mode restores mute state from before mode was enabled.
 
 MicStatusAI reads and changes CoreAudio input-mute and input-volume properties. Mute writes are read back for verification. It does not capture or record audio and therefore does not request microphone-recording permission.
 
@@ -39,7 +45,13 @@ MicStatusAI reads and changes CoreAudio input-mute and input-volume properties. 
 
 ### Settings
 
-![MicStatusAI settings for global hotkey and status overlay](ScreenShots/settings.png)
+| Mute / unmute hotkey | Walkie-talkie hotkey |
+| --- | --- |
+| ![MicStatusAI mute and unmute hotkey settings](ScreenShots/settings.png) | ![MicStatusAI walkie-talkie hotkey settings](ScreenShots/settings-walkie-talkie.png) |
+
+| Status overlay | Privacy and app information |
+| --- | --- |
+| ![MicStatusAI status overlay settings](ScreenShots/settings-overlay.png) | ![MicStatusAI privacy and about settings](ScreenShots/settings-privacy-about.png) |
 
 ## Install
 
