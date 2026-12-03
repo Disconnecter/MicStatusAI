@@ -6,7 +6,6 @@ final class AptabaseAnalytics: AnalyticsTracking {
     private let appKey: String?
     private var isEnabled: Bool
     private var isInitialized = false
-    private var pendingFlush: Task<Void, Never>?
 
     init(appKey: String?, isEnabled: Bool) {
         self.appKey = Self.validAppKey(from: appKey)
@@ -16,12 +15,7 @@ final class AptabaseAnalytics: AnalyticsTracking {
 
     func setEnabled(_ isEnabled: Bool) {
         self.isEnabled = isEnabled
-        if isEnabled {
-            initializeIfNeeded()
-        } else {
-            pendingFlush?.cancel()
-            pendingFlush = nil
-        }
+        initializeIfNeeded()
     }
 
     func track(_ event: AnalyticsEvent) {
@@ -42,7 +36,6 @@ final class AptabaseAnalytics: AnalyticsTracking {
         }
 
         Aptabase.shared.trackEvent(event.name, with: properties)
-        scheduleFlush()
     }
 
     static func configuredAppKey(bundle: Bundle = .main) -> String? {
@@ -51,18 +44,6 @@ final class AptabaseAnalytics: AnalyticsTracking {
             return bundledValue
         }
         return ProcessInfo.processInfo.environment["APTABASE_APP_KEY"]
-    }
-
-    private func scheduleFlush() {
-        guard pendingFlush == nil else { return }
-
-        // The SDK starts its timer on app activation, which a menu-bar app may never receive.
-        pendingFlush = Task { [weak self] in
-            try? await Task.sleep(for: .seconds(2))
-            guard !Task.isCancelled, let self else { return }
-            pendingFlush = nil
-            Aptabase.shared.flush()
-        }
     }
 
     private func initializeIfNeeded() {

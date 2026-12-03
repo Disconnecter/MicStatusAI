@@ -15,7 +15,8 @@ configs:
 packages:
   Aptabase:
     url: https://github.com/aptabase/aptabase-swift.git
-    from: 0.3.11
+    # 0.4.0 starts event delivery without waiting for app activation.
+    from: 0.4.0
 
 settings:
   base:
